@@ -72,7 +72,7 @@ package final class OverlayManager {
 
             // Cache actual frames once per redraw (rather than in draw(_:))
             let entries: [OverlayRenderEntry] = screen.windows.map { entry in
-                let actual = WindowTarget(observed: (entry.windowId, entry.pid)).flatMap(bounds)
+                let actual = entry.target.flatMap(bounds)
                 return OverlayRenderEntry(entry: entry, actualFrame: actual)
             }
             view.apply(
